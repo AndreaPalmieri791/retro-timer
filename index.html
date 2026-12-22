@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Retro Timer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un timer pomodoro in una cameretta in pixel art: il sole tramonta mentre lavori.">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<main id="stanza" aria-label="La stanza">
+  <div id="scena">
+    <canvas id="tela" width="1280" height="720" role="img" aria-label="Cameretta in pixel art: un vecchio computer sulla scrivania, un gatto che dorme e il sole che tramonta dalla finestra"></canvas>
+    <button class="zona" id="z-pc" data-r="258,111,124,114" data-t="Entra nel computer" aria-label="Entra nel computer"></button>
+    <button class="zona" id="z-gatto" data-r="416,196,70,36" data-t="Accarezza il gatto" aria-label="Accarezza il gatto"></button>
+    <button class="zona" id="z-lampada" data-r="164,158,50,72" data-t="Accendi o spegni la lampada" aria-label="Accendi o spegni la lampada"></button>
+    <button class="zona" id="z-finestra" data-r="234,36,172,73" data-t="Cambia il tempo fuori" aria-label="Cambia il tempo fuori"></button>
+    <button class="zona" id="z-radio" data-r="57,160,68,35" data-t="Accendi o spegni la musica" aria-label="Accendi o spegni la musica"></button>
+    <button class="zona" id="z-tv" data-r="506,153,56,52" data-t="Cambia canale" aria-label="Cambia canale"></button>
+    <button class="zona" id="z-lava" data-r="566,151,19,54" data-t="Cambia colore alla lampada lava" aria-label="Cambia colore alla lampada lava"></button>
+    <button class="zona" id="z-cassetto0" data-r="514,216,79,24" data-t="Apri o chiudi il primo cassetto" aria-label="Apri o chiudi il primo cassetto"></button>
+    <button class="zona" id="z-cassetto1" data-r="514,242,79,24" data-t="Apri o chiudi il secondo cassetto" aria-label="Apri o chiudi il secondo cassetto"></button>
+    <button class="zona" id="z-cassetto2" data-r="514,268,79,24" data-t="Apri o chiudi il terzo cassetto" aria-label="Apri o chiudi il terzo cassetto"></button>
+    <button class="zona" id="z-pianta" data-r="577,236,62,115" data-t="Annaffia la pianta" aria-label="Annaffia la pianta"></button>
+    <button class="zona" id="z-mappamondo" data-r="98,23,28,32" data-t="Fai girare il mappamondo" aria-label="Fai girare il mappamondo"></button>
+    <button class="zona" id="z-orologio" data-r="153,52,23,29" data-t="Che ore sono?" aria-label="Che ore sono?"></button>
+    <button class="zona" id="z-lucine" data-r="78,4,486,16" data-t="Cambia le lucine" aria-label="Cambia le lucine"></button>
+    <button class="zona" id="z-foto" data-r="94,218,29,22" data-t="Scatta una foto alla stanza" aria-label="Scatta una foto alla stanza"></button>
+    <button class="zona" id="z-zaino" data-r="74,292,54,52" data-t="Apri o chiudi lo zaino" aria-label="Apri o chiudi lo zaino"></button>
+    <button class="zona" id="z-libri" data-r="129,318,39,24" data-t="Metti i libri nello zaino" aria-label="Metti i libri nello zaino"></button>
+    <button class="zona" id="z-joystick" data-r="392,204,18,27" data-t="Muovi il joystick" aria-label="Muovi il joystick"></button>
+    <button class="zona" id="z-sedia" data-r="412,237,70,110" data-t="Fai girare la sedia" aria-label="Fai girare la sedia"></button>
+  </div>
+  <div id="cartello" aria-hidden="true"></div>
+
+  <div id="comandi" class="pannello scuro" hidden>
+    <span id="c-tempo" role="timer">25:00</span>
+    <span id="c-fase">Lavoro</span>
+    <button class="tasto forte" id="c-avvia">Avvia</button>
+    <button class="tasto" id="c-salta">Salta</button>
+    <button class="tasto" id="c-durate">Durate</button>
+  </div>
+</main>
+
+<section id="popup" role="dialog" aria-modal="true" aria-labelledby="p-titolo">
+  <form class="pannello scuro" id="modulo">
+    <div class="testa"><img data-img="pomodoro-sveglio" alt="" width="72" height="72">
+      <div><h1 id="p-titolo">Siediti. Quanto lavoriamo?</h1><p>Il sole tramonta mentre lavori. Quando è buio, pausa.</p></div></div>
+    <div class="preset" role="group" aria-label="Ritmi pronti">
+      <button type="button" class="tasto" data-p="25,5,15,4">Classico 25/5</button>
+      <button type="button" class="tasto" data-p="50,10,20,3">Lungo 50/10</button>
+      <button type="button" class="tasto" data-p="15,3,10,4">Corto 15/3</button>
+      <button type="button" class="tasto" data-p="1,1,1,2">Prova 1/1</button>
+    </div>
+    <div class="righe" id="righe"></div>
+    <label class="spunta"><input type="checkbox" id="auto"><span class="quadro" aria-hidden="true"></span>Fai partire le pause da sole</label>
+    <label class="spunta"><input type="checkbox" id="animazioni"><span class="quadro" aria-hidden="true"></span>Animazioni della stanza</label>
+    <label class="riga-testo" for="cosa">Su cosa lavori?<input id="cosa" type="text" maxlength="60" autocomplete="off" placeholder="Studiare il capitolo 3"></label>
+    <div class="fine"><button class="tasto forte grande" id="p-inizia">Comincia</button><button type="button" class="tasto grande" id="p-chiudi">Guardo la stanza</button></div>
+  </form>
+</section>
+
+<section id="pc" hidden aria-label="Il computer">
+  <div id="vetro">
+    <canvas id="sfondo" width="640" height="360" aria-hidden="true"></canvas>
+    <header id="menu"><strong><img data-img="pomodoro-sveglio" alt="" width="36" height="36">Retro Timer</strong><nav id="voci" aria-label="Finestre"></nav><span id="ora"></span></header>
+    <div id="icone"></div>
+
+    <article class="fin" id="f-timer" data-nome="Timer" style="left:10%;top:9%;width:432px">
+      <div class="schermo"><img id="t-faccia" data-img="pomodoro-sveglio" alt="" width="96" height="96"><div><div id="t-tempo">25:00</div><div id="t-cosa"></div></div></div>
+      <div class="tre" id="t-fasi" role="group" aria-label="Fase"></div>
+      <div class="due"><button class="tasto forte grande" id="t-avvia">Avvia</button><button class="tasto grande" id="t-capo">Da capo</button></div>
+      <div id="t-giri" aria-live="polite"></div>
+    </article>
+
+    <article class="fin" id="f-compiti" data-nome="Compiti" data-icona="i-compiti" style="right:4%;top:9%;width:372px">
+      <ul id="lista"></ul>
+      <form id="nuovo"><label class="nascosto" for="n-testo">Nuovo compito</label><input id="n-testo" type="text" maxlength="80" autocomplete="off" placeholder="Nuovo compito"><button class="tasto forte">Aggiungi</button></form>
+    </article>
+
+    <article class="fin" id="f-suoni" data-nome="Suoni" data-icona="i-suoni" style="right:6%;top:50%;width:372px">
+      <div class="nastro" aria-hidden="true"><i></i><i></i><b id="etichetta">Nessun nastro</b></div>
+      <div class="due" id="canali"></div>
+      <label class="volume" for="volume">Volume<input id="volume" type="range" min="0" max="100"></label>
+    </article>
+
+    <article class="fin" id="f-cielo" data-nome="Cielo" data-icona="i-cielo" data-chiusa style="left:43%;top:58%;width:336px">
+      <p>Il sole segue il timer. Spostalo per vedere come cambia la luce, poi torna da solo.</p>
+      <label class="volume" for="c-sole">Sole<input id="c-sole" type="range" min="0" max="100"></label>
+      <label class="spunta"><input type="checkbox" id="c-pioggia"><span class="quadro" aria-hidden="true"></span>Fai piovere</label>
+    </article>
+
+    <article class="fin" id="f-raccolto" data-nome="Raccolto" data-icona="i-raccolto" data-chiusa style="left:14%;top:62%;width:400px">
+      <p id="r-testo"></p><div id="cassetta" aria-hidden="true"></div>
+    </article>
+  </div>
+  <footer id="base"><span>RT-25</span><button class="tasto" id="esci"><i aria-hidden="true"></i>Torna alla stanza</button></footer>
+</section>
+<div id="avviso" role="status" aria-live="polite"></div>
+<script src="js/risorse.js"></script>
+<script src="js/luce.js"></script>
+<script src="js/suoni.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

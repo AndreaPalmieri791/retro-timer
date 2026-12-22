@@ -1,6 +1,6 @@
 # Retro Timer
 
-Un timer pomodoro in una cameretta in pixel art. Il sole tramonta mentre lavori: quando è buio, pausa.
+Un Pomodoro Timer stile Retro computer in Pixel Art
 
 ![La stanza](docs/stanza.png)
 
@@ -11,13 +11,11 @@ Non c'è niente da installare o compilare: apri `index.html` nel browser.
 ## Cosa fa
 
 - **Timer**: ritmi pronti (25/5, 50/10, 15/3) o durate a scelta, con pausa lunga ogni tot giri.
-- **Computer**: clicca sul monitor per aprire un desktop con timer, compiti, suoni, cielo e raccolto dei pomodori.
+- **Computer**: clicca sul monitor per aprire un desktop con timer, TO-DO List, suoni, cielo e raccolto dei pomodori.
 - **Suoni**: lo-fi, pioggia, vento e vinile, generati nel browser con Web Audio, senza file audio.
-- **Stanza**: quasi tutto si clicca. Gatto, tv, lampada lava, tende, cassetti, zaino, mappamondo, sedia, pianta e altro.
+- **Stanza**: quasi tutto è cliccabile. Gatto, tv, lampada lava, tende, cassetti, etc...
 
 ![Il computer](docs/computer.png)
-
-Compiti e impostazioni restano nel `localStorage` del browser. Non viene inviato nulla in rete.
 
 Se il sistema chiede di ridurre il movimento, le animazioni di sfondo partono spente. Si riattivano con la spunta "Animazioni della stanza" nella finestra delle durate.
 
